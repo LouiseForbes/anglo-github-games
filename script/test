@@ -2,11 +2,6 @@
 #
 # Test the app - if the game loads, everything is working!
 
-# Create symlink to test game
-ln -s inde.html index.html
-
-# Remove symlink on script exit
-trap "rm index.html" EXIT
-
-# Start app
-script/server
+# Start the app from the repository root.
+cd "$(dirname "$0")/.."
+exec ./script/server
